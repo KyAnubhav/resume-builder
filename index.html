@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resume Builder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <header class="page-heading">
+    <h1>Resume Builder</h1>
+  </header>
+
+  <div class="app">
+    <aside class="panel left">
+      <div class="header">
+        <h2>Build your resume</h2>
+        <div class="controls">
+          <label class="label-inline">Template
+            <select id="templateSelect">
+              <option value="classic">Classic</option>
+              <option value="modern">Modern</option>
+              <option value="elegant">Elegant</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <form id="resumeForm" autocomplete="off" novalidate>
+        <section class="group">
+          <h3>Personal</h3>
+          <label>Full name
+            <input id="fullName" type="text" placeholder="Aman Kapoor" required>
+            <div class="error" id="err_fullName"></div>
+          </label>
+          <label>Job title
+            <input id="jobTitle" type="text" placeholder="Software Engineer">
+            <div class="error" id="err_jobTitle"></div>
+          </label>
+          <label>Email
+            <input id="email" type="email" placeholder="you@company.com" required>
+            <div class="error" id="err_email"></div>
+          </label>
+          <label>Phone
+            <input id="phone" type="text" placeholder="+91 90000 00000">
+            <div class="error" id="err_phone"></div>
+          </label>
+          <label>Profile photo
+            <input id="photoInput" type="file" accept="image/*">
+            <div class="error" id="err_photo"></div>
+          </label>
+          <label>Summary
+            <textarea id="summary" placeholder="Short professional summary..."></textarea>
+            <div class="error" id="err_summary"></div>
+          </label>
+        </section>
+
+        <section class="group two-col">
+          <div>
+            <h3>Education</h3>
+            <div id="educationList"></div>
+            <button id="addEdu" type="button" class="btn small">+ Add Education</button>
+          </div>
+          <div>
+            <h3>Experience</h3>
+            <div id="experienceList"></div>
+            <button id="addExp" type="button" class="btn small">+ Add Experience</button>
+          </div>
+        </section>
+
+        <section class="group">
+          <h3>Projects</h3>
+          <div id="projectList"></div>
+          <button id="addProj" type="button" class="btn small">+ Add Project</button>
+        </section>
+
+        <section class="group">
+          <h3>Skills</h3>
+          <label>Comma separated
+            <input id="skills" type="text" placeholder="HTML, CSS, JavaScript" required>
+            <div class="error" id="err_skills"></div>
+          </label>
+        </section>
+
+        <div class="actions-bottom">
+          <button id="downloadPdf" type="button" class="btn primary">Download PDF</button>
+          <button id="printBtn" type="button" class="btn">Print</button>
+        </div>
+      </form>
+    </aside>
+
+    <main class="panel right">
+      <div id="previewWrap">
+        <div id="preview" class="template classic" role="region" aria-label="Resume preview">
+          <header class="pv-header">
+            <div class="pv-left">
+              <h1 id="pv_name">Your Name</h1>
+              <div id="pv_title">Your Title</div>
+              <div class="pv-contact">
+                <span id="pv_email">email@example.com</span>
+                <span id="pv_phone">+00 00000 00000</span>
+              </div>
+            </div>
+            <div class="pv-photo" id="pv_photo" aria-hidden="true"></div>
+          </header>
+
+          <section class="pv-section">
+            <h3>Summary</h3>
+            <p id="pv_summary">Short professional summary appears here.</p>
+          </section>
+
+          <section class="pv-section two-column">
+            <div>
+              <h3>Experience</h3>
+              <div id="pv_experience"></div>
+            </div>
+            <div>
+              <h3>Education</h3>
+              <div id="pv_education"></div>
+            </div>
+          </section>
+
+          <section class="pv-section">
+            <h3>Projects</h3>
+            <div id="pv_projects"></div>
+          </section>
+
+          <section class="pv-section">
+            <h3>Skills</h3>
+            <div id="pv_skills"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div>Made with <span class="heart">❤</span></div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
