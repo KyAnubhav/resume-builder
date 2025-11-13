@@ -1,4 +1,5 @@
 (function () {
+
   const templateSelect = document.getElementById('templateSelect')
   const preview = document.getElementById('preview')
   const addEdu = document.getElementById('addEdu')
@@ -18,6 +19,8 @@
   const summaryInput = document.getElementById('summary')
   const skillsInput = document.getElementById('skills')
 
+
+
   let state = {
     personal: { name: '', title: '', email: '', phone: '', summary: '', photo: '' },
     education: [],
@@ -26,9 +29,13 @@
     skills: ''
   }
 
+
+
   function uid () {
     return Date.now().toString(36) + Math.random().toString(36).slice(2, 6)
   }
+
+
 
   function makeInput (value, placeholder) {
     const el = document.createElement('input')
@@ -39,7 +46,10 @@
     return el
   }
 
+
+
   function renderLists () {
+
     educationList.innerHTML = ''
     state.education.forEach(e => {
       const box = document.createElement('div')
@@ -67,6 +77,8 @@
       box.appendChild(remove)
       educationList.appendChild(box)
     })
+
+
 
     experienceList.innerHTML = ''
     state.experience.forEach(e => {
@@ -102,6 +114,8 @@
       experienceList.appendChild(box)
     })
 
+
+
     projectList.innerHTML = ''
     state.projects.forEach(p => {
       const box = document.createElement('div')
@@ -131,55 +145,72 @@
     })
   }
 
+
+
   fullNameInput.addEventListener('input', ev => {
     state.personal.name = ev.target.value
     renderPreview()
     clearError('err_fullName')
   })
+
   jobTitleInput.addEventListener('input', ev => {
     state.personal.title = ev.target.value
     renderPreview()
   })
+
   emailInput.addEventListener('input', ev => {
     state.personal.email = ev.target.value
     renderPreview()
     clearError('err_email')
   })
+
   phoneInput.addEventListener('input', ev => {
     state.personal.phone = ev.target.value
     renderPreview()
     clearError('err_phone')
   })
+
   summaryInput.addEventListener('input', ev => {
     state.personal.summary = ev.target.value
     renderPreview()
   })
+
   skillsInput && skillsInput.addEventListener('input', ev => {
     state.skills = ev.target.value
     renderPreview()
     clearError('err_skills')
   })
 
+
+
   function addEducation () {
     state.education.push({ id: uid(), school: '', degree: '' })
     renderLists()
   }
+
   function addExperience () {
     state.experience.push({ id: uid(), title: '', period: '', desc: '' })
     renderLists()
   }
+
   function addProject () {
     state.projects.push({ id: uid(), name: '', link: '' })
     renderLists()
   }
 
+
+
   addEdu.addEventListener('click', addEducation)
   addExp.addEventListener('click', addExperience)
   addProj.addEventListener('click', addProject)
 
+
+
   templateSelect.addEventListener('change', () => {
     preview.className = 'template ' + templateSelect.value
   })
+
+
 
   photoInput && photoInput.addEventListener('change', ev => {
     const f = ev.target.files[0]
@@ -196,15 +227,18 @@
     reader.readAsDataURL(f)
   })
 
+
+
   document.getElementById('resumeForm').addEventListener('submit', function (e) {
     e.preventDefault()
   })
 
+
+
   document.getElementById('resumeForm').addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && e.target && e.target.tagName !== 'TEXTAREA') {
       e.preventDefault()
-      const focusable = Array.from(this.querySelectorAll('input, textarea, select, button'))
-        .filter(n => !n.disabled && n.type !== 'hidden')
+      const focusable = Array.from(this.querySelectorAll('input, textarea, select, button')).filter(n => !n.disabled && n.type !== 'hidden')
       const idx = focusable.indexOf(e.target)
       if (idx > -1 && idx + 1 < focusable.length) {
         focusable[idx + 1].focus()
@@ -212,46 +246,61 @@
     }
   })
 
+
+
   function setError (id, msg) {
     const el = document.getElementById(id)
     if (el) el.textContent = msg || ''
   }
+
   function clearError (id) {
     const el = document.getElementById(id)
     if (el) el.textContent = ''
   }
 
+
+
   function validateForm () {
     let ok = true
+
     if (!state.personal.name || !state.personal.name.trim()) {
       setError('err_fullName', 'Full name is required')
       ok = false
     }
+
     const email = state.personal.email || ''
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     if (!email || !emailRegex.test(email)) {
       setError('err_email', 'Please enter a valid email')
       ok = false
     }
+
     const phone = (state.personal.phone || '').replace(/\D/g, '')
     if (state.personal.phone && (phone.length < 7 || phone.length > 15)) {
       setError('err_phone', 'Enter a valid phone number')
       ok = false
     }
+
     const skillsList = (state.skills || '').split(',').map(s => s.trim()).filter(Boolean)
     if (!skillsList.length) {
       setError('err_skills', 'Add at least one skill')
       ok = false
     }
+
     return ok
   }
 
+
+
   function renderPreview () {
+
     document.getElementById('pv_name').textContent = state.personal.name || 'Your Name'
     document.getElementById('pv_title').textContent = state.personal.title || 'Your Title'
     document.getElementById('pv_email').textContent = state.personal.email || ''
     document.getElementById('pv_phone').textContent = state.personal.phone || ''
     document.getElementById('pv_summary').textContent = state.personal.summary || 'Short professional summary appears here.'
+
+
 
     const expArea = document.getElementById('pv_experience')
     expArea.innerHTML = ''
@@ -267,6 +316,8 @@
       expArea.appendChild(div)
     })
 
+
+
     const eduArea = document.getElementById('pv_education')
     eduArea.innerHTML = ''
     state.education.forEach(e => {
@@ -280,6 +331,8 @@
       div.appendChild(p)
       eduArea.appendChild(div)
     })
+
+
 
     const projArea = document.getElementById('pv_projects')
     projArea.innerHTML = ''
@@ -299,6 +352,8 @@
       projArea.appendChild(div)
     })
 
+
+
     const skillsArea = document.getElementById('pv_skills')
     skillsArea.innerHTML = ''
     const list = (state.skills || '').split(',').map(s => s.trim()).filter(Boolean)
@@ -309,6 +364,8 @@
       skillsArea.appendChild(sp)
     })
 
+
+
     const photo = document.getElementById('pv_photo')
     if (state.personal.photo) {
       photo.style.backgroundImage = 'url(' + state.personal.photo + ')'
@@ -316,6 +373,8 @@
       photo.style.backgroundImage = ''
     }
   }
+
+
 
   downloadPdf.addEventListener('click', () => {
     if (!validateForm()) return
@@ -337,6 +396,8 @@
     })
   })
 
+
+
   printBtn.addEventListener('click', () => {
     if (!validateForm()) return
     const clone = document.getElementById('preview').cloneNode(true)
@@ -353,6 +414,9 @@
     }, 700)
   })
 
+
+
   renderLists()
   renderPreview()
+
 })()
